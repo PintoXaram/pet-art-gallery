@@ -1,26 +1,223 @@
 @import "tailwindcss";
 
+/* ===== FONT FACES ===== */
+
+/* Canela Display — Hero headings */
+@font-face {
+  font-family: 'Canela';
+  src: url('/fonts/Canela-Thin-Trial.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Canela';
+  src: url('/fonts/Canela-ThinItalic-Trial.otf') format('opentype');
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Canela';
+  src: url('/fonts/Canela-Light-Trial.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Canela';
+  src: url('/fonts/Canela-LightItalic-Trial.otf') format('opentype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Canela';
+  src: url('/fonts/Canela-Regular-Trial.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Canela';
+  src: url('/fonts/Canela-Medium-Trial.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Canela Text — Smaller headings */
+@font-face {
+  font-family: 'CanelaText';
+  src: url('/fonts/CanelaText-Light-Trial.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CanelaText';
+  src: url('/fonts/CanelaText-Regular-Trial.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CanelaText';
+  src: url('/fonts/CanelaText-Medium-Trial.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CanelaText';
+  src: url('/fonts/CanelaText-Bold-Trial.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CanelaText';
+  src: url('/fonts/CanelaText-RegularItalic-Trial.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'CanelaText';
+  src: url('/fonts/CanelaText-LightItalic-Trial.otf') format('opentype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* SuisseWorks — Subheadlines */
+@font-face {
+  font-family: 'SuisseWorks';
+  src: url('/fonts/SuisseWorksTrial-Book.otf') format('opentype');
+  font-weight: 350;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SuisseWorks';
+  src: url('/fonts/SuisseWorksTrial-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SuisseWorks';
+  src: url('/fonts/SuisseWorksTrial-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* SuisseNeue — Body */
+@font-face {
+  font-family: 'SuisseNeue';
+  src: url('/fonts/SuisseNeueTrial-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SuisseNeue';
+  src: url('/fonts/SuisseNeueTrial-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'SuisseNeue';
+  src: url('/fonts/SuisseNeueTrial-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ===== DESIGN TOKENS ===== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --pag-white: #FFFFFF;
+  --pag-cream: #F3E8D8;
+  --pag-green: #337045;
+  --pag-teal: #15353D;
+  --pag-copper: #C7671B;
+  --pag-black: #000000;
+
+  --background: 34 33% 95%;
+  --foreground: 192 48% 16%;
+  --card: 0 0% 100%;
+  --card-foreground: 192 48% 16%;
+  --primary: 141 18% 24%;
+  --primary-foreground: 34 33% 95%;
+  --secondary: 34 33% 90%;
+  --secondary-foreground: 192 48% 16%;
+  --muted: 34 18% 90%;
+  --muted-foreground: 192 15% 42%;
+  --accent: 30 75% 44%;
+  --accent-foreground: 0 0% 100%;
+  --border: 34 16% 84%;
+  --input: 34 16% 84%;
+  --ring: 141 18% 24%;
+  --radius: 0.5rem;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-pag-white: #FFFFFF;
+  --color-pag-cream: #F3E8D8;
+  --color-pag-green: #337045;
+  --color-pag-teal: #15353D;
+  --color-pag-copper: #C7671B;
+  --color-pag-black: #000000;
+
+  --font-canela: 'Canela', 'Georgia', serif;
+  --font-canela-text: 'CanelaText', 'Georgia', serif;
+  --font-suisse-works: 'SuisseWorks', 'Georgia', serif;
+  --font-suisse-neue: 'SuisseNeue', 'Helvetica Neue', 'Arial', sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-suisse-neue);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-canela);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background: #C7671B;
+  color: #FFFFFF;
 }
